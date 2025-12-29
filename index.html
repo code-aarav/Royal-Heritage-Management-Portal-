@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Heritage - Hotel Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-icon large"><i class="fas fa-hotel"></i></div>
+                <h1>Royal Heritage</h1>
+                <p>Management Portal</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span>Login</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <div class="login-footer">
+                <p>Default access: admin / admin</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" style="display: none;">
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-hotel"></i></div>
+                <span class="logo-text">Royal Heritage</span>
+            </div>
+            <nav class="nav-links">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-th-large"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="rooms">
+                        <i class="fas fa-bed"></i>
+                        <span>Rooms</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="bookings">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Bookings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="guests">
+                        <i class="fas fa-users"></i>
+                        <span>Guests</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="staff">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Staff</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-section="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link logout-btn" id="logout-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Log Out</span>
+                </a>
+                <a href="#" class="nav-link" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <button id="mobile-toggle" class="mobile-toggle-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="welcome-msg">
+                        <h1 id="section-title">Dashboard Overview</h1>
+                        <p id="current-date">Sunday, December 28, 2025</p>
+                    </div>
+                </div>
+                <div class="header-tools">
+                    <button id="theme-toggle" class="theme-toggle-btn">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">AD</div>
+                        <span>Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section-panel active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Revenue</h3>
+                            <div class="stat-value">₹2,45,000</div>
+                            <div class="stat-trend">Overall earnings to date</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Occupancy</h3>
+                            <div class="stat-value">84%</div>
+                            <div class="stat-trend">Current room usage</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Active Bookings</h3>
+                            <div class="stat-value">42</div>
+                            <div class="stat-trend">7 checking out today</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Net Income</h3>
+                            <div class="stat-value">₹1,82,000</div>
+                            <div class="stat-trend">Projected net profit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="section-header">
+                            <h2>Occupancy Trends</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="occupancyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="section-header">
+                            <h2>Room Distribution</h2>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="roomChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rooms Section -->
+            <section id="rooms" class="section-panel">
+                <div class="section-header">
+                    <h2>Room Inventory</h2>
+                    <button class="btn btn-primary" onclick="openModal('addRoom')">
+                        <i class="fas fa-plus"></i> Add New Room
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="roomsTable">
+                        <thead>
+                            <tr>
+                                <th>Room ID</th>
+                                <th>Type</th>
+                                <th>Price (₹)</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="section-panel">
+                <div class="section-header">
+                    <h2>All Bookings</h2>
+                    <button class="btn btn-primary" onclick="openModal('addBooking')">
+                        <i class="fas fa-plus"></i> New Reservation
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Room</th>
+                                <th>Check In</th>
+                                <th>Check Out</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Guests Section -->
+            <section id="guests" class="section-panel">
+                <div class="section-header">
+                    <h2>Guest Directory</h2>
+                    <button class="btn btn-primary" onclick="openModal('addGuest')">
+                        <i class="fas fa-user-plus"></i> Register Guest
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Total Visits</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guestsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section-panel">
+                <div class="section-header">
+                    <h2>Detailed Analytics</h2>
+                    <div class="date-picker-group">
+                        <input type="date" value="2025-12-01">
+                        <span>to</span>
+                        <input type="date" value="2025-12-31">
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Avg Daily Rate</h3>
+                            <div class="stat-value">₹5,400</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>RevPAR</h3>
+                            <div class="stat-value">₹4,200</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid" style="height: 400px; margin-top: 2rem;">
+                    <div class="chart-card" style="height: 100%;">
+                        <h2>Revenue Analysis</h2>
+                        <div class="chart-container">
+                            <canvas id="revenueFlowChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section-panel">
+                <div class="section-header">
+                    <h2>System Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <!-- Room Types Management -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3>Room Categories</h3>
+                            <button class="btn btn-primary btn-sm" onclick="openModal('addRoomTypeModal')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <ul id="room-types-list" class="settings-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Staff Positions Management -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3>Staff Positions</h3>
+                            <button class="btn btn-primary btn-sm" onclick="openModal('addPositionModal')">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <ul id="positions-list" class="settings-list">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- General Settings -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3>Hotel Information</h3>
+                        </div>
+                        <form id="hotel-info-form">
+                            <div class="form-group">
+                                <label>Hotel Name</label>
+                                <input type="text" id="setting-hotel-name" value="The Royal Heritage">
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" id="setting-hotel-email" value="contact@royalheritage.com">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Info</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Staff Section -->
+            <section id="staff" class="section-panel">
+                <div class="section-header">
+                    <h2>Employee Directory</h2>
+                    <button class="btn btn-primary" onclick="openModal('addStaff')">
+                        <i class="fas fa-plus"></i> Add Staff
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Contact</th>
+                                <th>Shift</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="staffBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div id="addRoom" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>Add New Room</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="roomForm">
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <input type="text" id="roomNumber" placeholder="e.g. 101" required>
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType">
+                        <option value="Single">Single Deluxe</option>
+                        <option value="Double">Double Deluxe</option>
+                        <option value="Suite">Presidential Suite</option>
+                        <option value="Standard">Standard Queen</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price per Night (₹)</label>
+                    <input type="number" id="roomPrice" placeholder="5000" required>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="roomStatus">
+                        <option value="available">Available</option>
+                        <option value="occupied">Occupied</option>
+                        <option value="cleaning">Cleaning</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Room</button>
+            </form>
+        </div>
+
+        <div id="addBooking" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>New Reservation</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>Guest Name</label>
+                    <input type="text" id="guestName" required>
+                </div>
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <select id="bookingRoom">
+                        <!-- Populated by JS from available rooms -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check In Date</label>
+                    <input type="date" id="checkIn" required>
+                </div>
+                <div class="form-group">
+                    <label>Check Out Date</label>
+                    <input type="date" id="checkOut" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Booking</button>
+            </form>
+        </div>
+
+        <div id="addStaff" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>Add Staff Member</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="staffForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="staffName" required>
+                </div>
+                <div class="form-group">
+                    <label>Position</label>
+                    <input type="text" id="staffPosition" required>
+                </div>
+                <div class="form-group">
+                    <label>Shift</label>
+                    <select id="staffShift">
+                        <option value="Morning">Morning (8AM - 4PM)</option>
+                        <option value="Evening">Evening (4PM - 12AM)</option>
+                        <option value="Night">Night (12AM - 8AM)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Staff</button>
+            </form>
+        </div>
+
+        <div id="addGuest" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>Register New Guest</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="guestForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regGuestName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regGuestEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="regGuestPhone" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register Guest</button>
+            </form>
+        </div>
+
+        <div id="addRoomTypeModal" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>Add Room Type</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="roomTypeForm">
+                <div class="form-group">
+                    <label>Type Name</label>
+                    <input type="text" id="typeName" placeholder="e.g. Master Suite" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Type</button>
+            </form>
+        </div>
+
+        <div id="addPositionModal" class="modal-content" style="display: none;">
+            <div class="modal-header">
+                <h2>Add Position</h2>
+                <button class="btn-icon" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="positionForm">
+                <div class="form-group">
+                    <label>Position Name</label>
+                    <input type="text" id="posName" placeholder="e.g. Housekeeper" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Position</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
